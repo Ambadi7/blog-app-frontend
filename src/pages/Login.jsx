@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 
 
 const Login = () => {
+  const API = import.meta.env.VITE_API_URL;
   const [email,setEmail] = useState("")
   const [password,setPassword] = useState("")
 
@@ -16,7 +17,7 @@ const Login = () => {
   const handleSubmit =  async (e)  =>{
     e.preventDefault()
      try{
-      const { data } = await axios.post("/api/auth/login",{email,password})
+      const { data } = await axios.post(`${API}/api/auth/login`,{email,password})
       if (data.success){
         toast.success(data.message)
         setAuth({...auth, user : data.user, token:data.token })

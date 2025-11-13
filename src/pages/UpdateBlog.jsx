@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
 
 const UpdateBlog = () => {
+  const API = import.meta.env.VITE_API_URL;
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(null);
@@ -17,7 +18,7 @@ const UpdateBlog = () => {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const { data } = await axios.get(`/api/blogs/blog/${slug}`, {
+        const { data } = await axios.get(`${API}/api/blogs/blog/${slug}`, {
           headers: { Authorization: `Bearer ${auth?.token}` },
         });
         if (data.success) {
@@ -47,7 +48,7 @@ const UpdateBlog = () => {
       blogData.append("category", category);
       if (image) blogData.append("coverImage", image);
 
-      const { data } = await axios.put(`/api/blogs/update-blog/${slug}`, blogData);
+      const { data } = await axios.put(`${API}/api/blogs/update-blog/${slug}`, blogData);
 
       if (data.success) {
         toast.success("✅ Blog Updated Successfully!");

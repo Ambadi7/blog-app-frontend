@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import AuthContext from "../../context/AuthContext";
 
 const SingleBlog = () => {
+  const API = import.meta.env.VITE_API_URL;
   const { slug } = useParams();
   const [blog, setBlog] = useState({});
   const { auth } = useContext(AuthContext);
@@ -14,7 +15,7 @@ const SingleBlog = () => {
     const fetchBlog = async () => {
       try {
         const { data } = await axios.get(
-          `/api/blogs/blog/${slug}`,
+          `${API}/api/blogs/blog/${slug}`,
           {
             headers: { Authorization: `Bearer ${auth?.token}` },
           }
@@ -35,7 +36,7 @@ const SingleBlog = () => {
 
     try {
       const { data } = await axios.delete(
-        `/api/blogs/delete-blog/${blog._id}`,
+        `${API}/api/blogs/delete-blog/${blog._id}`,
         {
           headers: { Authorization: `Bearer ${auth?.token}` },
         }
@@ -58,7 +59,7 @@ const SingleBlog = () => {
         {/* Blog Image */}
         {blog._id  && (
           <img
-            src={`/api/blogs/cover-image/${blog._id}`}
+            src={`${API}/api/blogs/cover-image/${blog._id}`}
             alt={blog.title}
             className="w-full h-80 object-cover"
           />

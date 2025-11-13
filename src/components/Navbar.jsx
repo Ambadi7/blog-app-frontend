@@ -8,7 +8,7 @@ import AuthContext from '../../context/AuthContext';
 
 
 const NavBar = () => {
-
+    const API = import.meta.env.VITE_API_URL;
     const {auth,setAuth} = useContext(AuthContext)
     const [extendNav,setExtendNav] = useState(false)
     const navigate = useNavigate()
@@ -16,7 +16,7 @@ const NavBar = () => {
     const handleLogout = async (e) =>{
         e.preventDefault()
         try{
-            const {data} = await axios.post("/api/auth/logout")
+            const {data} = await axios.post(`${API}/api/auth/logout`)
             if(data.success){
                 setAuth({...auth,user:null,token:""})
                 localStorage.removeItem("auth")

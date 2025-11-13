@@ -3,7 +3,9 @@ import axios from "axios";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
+
 const CreateNewBlog = () => {
+  const API = import.meta.env.VITE_API_URL;
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState("");
@@ -24,7 +26,7 @@ const CreateNewBlog = () => {
       console.log(auth)
       if (image) blogData.append("coverImage", image);
 
-      const { data } = await axios.post("/api/blogs/create-blog", blogData);
+      const { data } = await axios.post(`${API}/api/blogs/create-blog`, blogData);
 
       if (data.success) {
         toast.success("✅ Blog Created Successfully!");

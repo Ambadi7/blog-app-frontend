@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 
 
 const SignUp = () => {
+  const API = import.meta.env.VITE_API_URL;
   const [name,setName] = useState("")
   const [email,setEmail] = useState("")
   const [password,setPassword] = useState("")
@@ -18,7 +19,7 @@ const SignUp = () => {
     console.log(name,email,password)
     
     try{
-      const{data}= await axios.post("/api/auth/register",{name,email,password})
+      const{data}= await axios.post(`${API}/api/auth/register`,{name,email,password})
       
       if(data.success){
         toast.success(data.message)

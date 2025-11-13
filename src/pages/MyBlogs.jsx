@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import AuthContext from "../../context/AuthContext";
 
 const MyBlogs = () => {
+  const API = import.meta.env.VITE_API_URL;
   const { auth } = useContext(AuthContext);
   const [blogs, setBlogs] = useState([]);
   const [myBlogs, setMyBlogs] = useState([]);
@@ -12,7 +13,7 @@ const MyBlogs = () => {
   // Fetch all blogs from API
   const getAllBlogs = async () => {
     try {
-      const { data } = await axios.get("/api/blogs/all-blogs");
+      const { data } = await axios.get(`${API}/api/blogs/all-blogs`);
       if (data && data.success) {
         setBlogs(data.blogs);
         console.log("All blogs from API:", data.blogs);
@@ -28,7 +29,7 @@ const MyBlogs = () => {
     if (!window.confirm("Are you sure you want to delete this blog?")) return;
 
     try {
-      const { data } = await axios.delete(`/api/blogs/delete-blog/${id}`);
+      const { data } = await axios.delete(`${API}/api/blogs/delete-blog/${id}`);
 
       if (data.success) {
         setMyBlogs((prev) => prev.filter((blog) => blog._id !== id));
@@ -78,7 +79,7 @@ const MyBlogs = () => {
               className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
             >
               <img
-                src={`/api/blogs/cover-image/${blog._id}`}
+                src={`${API}/api/blogs/cover-image/${blog._id}`}
                 alt={blog.title}
                 className="w-full h-48 object-cover"
               />

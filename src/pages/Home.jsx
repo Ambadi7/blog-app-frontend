@@ -3,12 +3,13 @@ import axios from "axios";
 import { toast } from "sonner";
 
 const Home = () => {
+  const API = import.meta.env.VITE_API_URL;
   const [blogs, setBlogs] = useState([]);
 
   // Fetch all blogs
   const getAllBlogs = async () => {
     try {
-      const { data } = await axios.get("/api/blogs/all-blogs");
+      const { data } = await axios.get(`${API}/api/blogs/all-blogs`);
       if (data && data.success) {
         setBlogs(data.blogs);
         
@@ -42,7 +43,7 @@ const Home = () => {
               {/* Blog Image */}
               <div className="w-full h-48 overflow-hidden">
                 <img
-                  src={`/api/blogs/cover-image/${blog._id}`}
+                  src={`${API}/api/blogs/cover-image/${blog._id}`}
                   alt={blog.title}
                   className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
                 />
